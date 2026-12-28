@@ -13,6 +13,26 @@ const MAX_SPAM_SPEED = 60 * 60 * 1000;
 const MAX_DELETE_SPEED = 10 * 60 * 1000;
 const MAX_BACKOFF = 5 * 60 * 1000;
 const MAX_MESSAGE_LENGTH = 2000;
+const VALID_BROWSERS = new Set([
+  "chrome",
+  "brave",
+  "edge",
+  "firefox",
+  "opera",
+  "opera gx",
+  "opera-gx",
+  "operagx",
+  "safari",
+  "discord_desktop",
+  "desktop",
+  "discord-desktop",
+  "discord client",
+  "discord_android",
+  "android",
+  "discord-android",
+  "discord android",
+  "aliucord",
+]);
 
 const COLOR_ENABLED =
   process.env.NO_COLOR === undefined &&
@@ -209,7 +229,21 @@ function validateConfig(config) {
       ),
     ];
 
-    return { token, channelIds };
+    let browser;
+    if (item.browser !== undefined && item.browser !== null) {
+      if (typeof item.browser !== "string") {
+        throw new Error(`tokens[${index}].browser must be a string.`);
+      }
+      const normalized = item.browser.trim().toLowerCase();
+      if (!VALID_BROWSERS.has(normalized)) {
+        throw new Error(
+          `tokens[${index}].browser "${item.browser}" is not supported.`
+        );
+      }
+      browser = normalized;
+    }
+
+    return { token, channelIds, browser };
   });
 }
 
@@ -256,9 +290,9 @@ async function loginWithTimeout(client, token) {
 }
 
 // Main function which handles the actual spamming
-async function login(token, channelIds, messages, config) {
+async function login(token, channelIds, messages, config, browser) {
   const maskedToken = `***${token.slice(-4)}`;
-  const client = new Client();
+  const client = new Client(browser ? { browser } : {});
   let connected = false;
 
   client.on("error", (error) => {
@@ -421,11 +455,22 @@ async function start() {
     boldWhite(`Spammer by`),
     cyan(`@kyan0045`)
   );
+  logInfo(
+    "Make sure each account's browser in tokens.js (default: chrome) matches where its token was copied, or Discord may reset your token."
+  );
 
   let loggedIn = 0;
 
   for (const account of accounts) {
-    if (await login(account.token, account.channelIds, messages, config)) {
+    if (
+      await login(
+        account.token,
+        account.channelIds,
+        messages,
+        config,
+        account.browser
+      )
+    ) {
       loggedIn++;
     }
   }

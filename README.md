@@ -37,7 +37,7 @@ You can provide the config as a JSON string in the `CONFIG` environment variable
 * Please note that you can change the spammed messages in [messages.txt](./data/messages.txt)
 
 <details><summary>Windows Setup</summary>
-  1. Download Node.js 18.13 or newer: https://nodejs.org/en/download</br>
+  1. Download Node.js 20 or newer: https://nodejs.org/en/download</br>
   2. Download Git: https://git-scm.com/downloads</br>
   3. Run the following commands in your shell/console:</br>
 
@@ -54,6 +54,7 @@ You can provide the config as a JSON string in the `CONFIG` environment variable
   npm i
   ```
   - Now enter the correct values in [config.json](./config.json) and [tokens.js](./tokens.js).
+  - Optional per-account `browser` in `tokens.js` defaults to `"chrome"` (`chrome`, `brave`, `edge`, `firefox`, `opera`, `safari`, `discord_desktop`, `discord_android`). Match the browser/app where you copied the token and do not click **Log Out**, or Discord may reset your token.
 
   To start the selfbot, run the following command in your shell/console:
   ```javascript
