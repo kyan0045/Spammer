@@ -4,7 +4,7 @@
   "description": "A compact and easy configurable Discord-spammer selfbot with multi-token support.",
   "main": "index.js",
   "dependencies": {
-    "discord-self-lite": "^0.4.3"
+    "discord-self-lite": "^0.4.4"
   },
   "scripts": {
     "start": "node index.js"
